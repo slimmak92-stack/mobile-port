@@ -1,0 +1,15 @@
+name: build
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  win32:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure (Win32, GTA:SA and samp.dll are 32-bit)
+        run: cmake -S . -B build -A Win32
+      - name: Build
+        run: cmake --build build --config Release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MobileSpoof-Win32
+          path: build/Release/MobileSpoof.dll
